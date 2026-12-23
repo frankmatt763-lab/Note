@@ -1,0 +1,66 @@
+- lab: chain attack (30%)
++ 5 host + 1 Splunk
+*Web
++ Web attack: luồng tấn công của hacker -> đoán hướng attack
+*Active Directory: Kerberoasting, DC-sync, Ticket, GPOabuse, SAM, LSASS, config file 
++ khai thác thực tế
++ Lateral Movement
+	RDP, SMB, WinRM, WMI, scheduled task
+		PSExec: 1 file to disk, 1 service, Logon Type 3
+		WinRM: Port 5985/5986
+		
+	Pivoting: Chisel, Ligolo-ng
+	+ GPOAbuse
++ Privilege Escalation
++ Malware: manual unpacking, disassembly (Ghidra, x64, Syclla, IDA Pro,...) - chiếm 30% (phân tích động xong ->15%)
++ OSINT: tìm thông tin về attacker. IOC+IOA; root cause. (30%)
+	URL: virustotal, URLscan, URLquery, ipabuse
+	Resource: github, gitlab, postman, wayback, web.archive
+	Data: scribd, pdfcoffee
+	Email:
+	Shodan, Zoomeyes,censys
+	Social: Facebook, Tiktok, Ins, X, Thread
+Bài thi -> tìm ra lí do tại sao attacker login thành công ngay trên website (sẽ có chỗ tìm ra được)
+	+ Nếu spray password -> phải có login failed -> mới có cơ sở là xác định 
+	+ Để osint được, phải xác định được context (bối cảnh đề bài đặt ra) --> đưa ra cách làm 
+	+ Resource để tìm kiếm:
+		- Forensics -> thêm thông tin -> bổ sung context
+		- Github, Gitlab, postman: code,project,credentials -> có skill tìm kiếm 
+*Viết report (10%)
+
+-> chuẩn bị tool trên máy thi
+
+*Report outline:
+Summary về incident: Mô tả tổng quát về sự cố, ảnh hưởng (4-5 câu)
+Thông tin sự cố:
++ Danh sách host bị compromised: chiếm đc bao nhiêu máy, chiếm được những cái gì(source code, Creds, GPO,...) 
++ IOCs về incident: C2, Hash, domain
+Khuyến nghị: nên làm gì để khắc phục
+Timeline về incident theo hành vi của attacker
++ làm theo dạng bảng
+Technical analysist:
++ Hành vi của attacker: Splunk track từ Initial Access đến các bước
+	- Capture được hành vi
+	- Các hành vi không có log, cần phải phán đoán. 
+		VD: File Upload - không có body của event không đủ để chứng minh
+		1.Xác định IP attacker thông qua các hành vi khác
+		-> vào path upload vào thời gian T 
+		2. T+1 truy cập vào webshell
+		==> cần phải lập luận về hành vi phán đoán (cần thiết thì khai thác lại lỗ hổng để chứng minh)
+		VD: CVE
+		1. Tìm bài về phân tích CVE -> IoCs (path, payload, parameter)
+		2. Check từ version của ứng dụng + plugin bị khai thác --> xác minh vuln
+		3. Context: 
+			+ Thực tế: ktra trend attack trong timeline xảy ra incident
+			+ Lúc thi: Các CVE phải RCE --> track những CVE có RCE để limit lại phạm vi Inital Access
+			+ CVE phải có sẵn framework và PoC public phổ biến
++ Phân tích malware
+
+8h:
+
+Forensics 
+web: 
+DB:
+AD:
+02 Client:
+
