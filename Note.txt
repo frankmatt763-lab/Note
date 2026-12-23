@@ -1,5 +1,4 @@
-- lab: chain attack (30%)
-+ 5 host + 1 Splunk
+
 *Web
 + Web attack: luồng tấn công của hacker -> đoán hướng attack
 *Active Directory: Kerberoasting, DC-sync, Ticket, GPOabuse, SAM, LSASS, config file 
@@ -20,7 +19,7 @@
 	Email:
 	Shodan, Zoomeyes,censys
 	Social: Facebook, Tiktok, Ins, X, Thread
-Bài thi -> tìm ra lí do tại sao attacker login thành công ngay trên website (sẽ có chỗ tìm ra được)
+-> tìm ra lí do tại sao attacker login thành công ngay trên website (sẽ có chỗ tìm ra được)
 	+ Nếu spray password -> phải có login failed -> mới có cơ sở là xác định 
 	+ Để osint được, phải xác định được context (bối cảnh đề bài đặt ra) --> đưa ra cách làm 
 	+ Resource để tìm kiếm:
@@ -56,11 +55,21 @@ Technical analysist:
 			+ CVE phải có sẵn framework và PoC public phổ biến
 + Phân tích malware
 
-8h:
-
-Forensics 
-web: 
-DB:
-AD:
-02 Client:
-
+gKAPE triage:
+1. Event Logs
+- Parse về csv
+	+ Gom nhóm theo EventID, Execute Info, CommandLine
+	EvtxECmd.exe -d "C:\Windows\System32\winevt\Logs" --csv "C:\Intel" --csvf evtx_all.csv
+- Maybe sử dụng các công cụ phát hiện bất thường: hayabusa, chainsaw
+	+ Hayabusa
+2. Thực thi: Prefetch,ShimCache, Amcache,
+- Prefetch
+- Amcache: Amcache Parser
+	AmcacheParser.exe -f C:\Windows\AppCompat\Programs\Amcache.hve -i --mp --csv "C:\Intel" --csvf amcache.csv
+- 
+3. MFT
++ 0x10:
++ 0x30:
+4. Registry: Persistance, 
+5. Memory
+6. Browser: history, history search, file download,... .sqlite3 --> root cause
