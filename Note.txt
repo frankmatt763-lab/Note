@@ -75,3 +75,4 @@ gKAPE triage:
 6. Browser: history, history search, file download,... .sqlite3 --> root cause
 
 https://drive.google.com/file/d/1IdVhCdO0yZ-ItW8rCLX_C6r7YeYE_i-a/view?usp=sharing
+https://drive.google.com/file/d/1IdVhCdO0yZ-ItW8rCLX_C6r7YeYE_i-a/view?usp=sharing
